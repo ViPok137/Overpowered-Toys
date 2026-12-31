@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented here.
 
-## 3.0.0 (unreleased)
+## 3.0.0
 
 ### Changed
 - Repository split by game version: all 1.6 content moved unchanged into `1.6/`; `LoadFolders.xml` loads `1.6` or `1.7`.
