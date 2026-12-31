@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aegis turret: a standalone turret. It does not inherit from, patch or modify any vanilla turret Def.
+  Only BuildingBase (the generic building parent already used by this mod's other buildings) is inherited.
+
+  Vanilla mini-turret traits (accuracy stats, range, forced miss radius, shot sounds) are COPIED at
+  startup from Gun_MiniTurret by OverpoweredToys.ShieldTurretTuning when that def exists. The values
+  below are the fallback if it does not.
+-->
+<Defs>
+
+  <!-- Projectile -->
+  <ThingDef>
+    <defName>OP_Bullet_ShieldTurret</defName>
+    <label>aegis bolt</label>
+    <category>Projectile</category>
+    <thingClass>Bullet</thingClass>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Projectile</altitudeLayer>
+    <useHitPoints>False</useHitPoints>
+    <neverMultiSelect>True</neverMultiSelect>
+    <graphicData>
+      <texPath>VI/Turret/AegisBullet</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>12</damageAmountBase>
+      <speed>55</speed>
+    </projectile>
+  </ThingDef>
+
+  <!-- Gun (the turret top texture is taken from this def's graphicData.texPath) -->
+  <ThingDef>
+    <defName>OP_Gun_ShieldTurret</defName>
+    <label>aegis turret gun</label>
+    <description>Weapon of the aegis turret.</description>
+    <category>Item</category>
+    <thingClass>ThingWithComps</thingClass>
+    <altitudeLayer>Item</altitudeLayer>
+    <drawerType>MapMeshOnly</drawerType>
+    <useHitPoints>False</useHitPoints>
+    <destroyOnDrop>True</destroyOnDrop>
+    <tradeability>None</tradeability>
+    <graphicData>
+      <texPath>VI/Turret/AegisTop</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <statBases>
+      <!-- fallback values; overwritten from Gun_MiniTurret at startup when available -->
+      <AccuracyTouch>0.70</AccuracyTouch>
+      <AccuracyShort>0.65</AccuracyShort>
+      <AccuracyMedium>0.55</AccuracyMedium>
+      <AccuracyLong>0.45</AccuracyLong>
+    </statBases>
+    <comps>
+      <li>
+        <compClass>CompEquippable</compClass>
+      </li>
+    </comps>
+    <verbs>
+      <li>
+        <verbClass>Verse.Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>OP_Bullet_ShieldTurret</defaultProjectile>
+        <range>28.9</range>
+        <!-- Cadence: one shot every 3 ticks (0.05 s at 60 TPS). The turret re-validates its target only
+             between bursts, so bursts are short (20 shots = 1 s) and Building_OPShieldTurret restarts the
+             next burst exactly 3 ticks after the last shot. No warmup, no cooldown here or on the building. -->
+        <warmupTime>0</warmupTime>
+        <ticksBetweenBurstShots>3</ticksBetweenBurstShots>
+        <burstShotCount>20</burstShotCount>
+      </li>
+    </verbs>
+  </ThingDef>
+
+  <!-- Building -->
+  <ThingDef ParentName="BuildingBase">
+    <defName>OP_ShieldTurret</defName>
+    <label>aegis turret</label>
+    <description>A mini-turret with vanilla accuracy that fires a shot every 3 ticks and raises a selective energy dome whenever hostiles are nearby. The dome absorbs projectiles from hostile shooters only: allied and neutral fire, and the turret's own shots, pass straight through. Needs no power.</description>
+    <thingClass>OverpoweredToys.Building_OPShieldTurret</thingClass>
+    <tickerType>Normal</tickerType>
+    <!-- Required: BuildingBase prints buildings into the static map mesh only. The turret top
+         (Building_TurretGun.DrawAt) and the shield dome (CompProjectileInterceptor.PostDraw) are drawn
+         every frame, and Thing.DynamicDrawPhase skips things whose drawerType is MapMeshOnly. -->
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <graphicData>
+      <texPath>VI/Turret/AegisBase</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <uiIconPath>VI/Turret/AegisIcon</uiIconPath>
+    <altitudeLayer>Building</altitudeLayer>
+    <passability>PassThroughOnly</passability>
+    <fillPercent>0.4</fillPercent>
+    <rotatable>false</rotatable>
+    <size>(1,1)</size>
+    <terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+    <designationCategory>Security</designationCategory>
+    <statBases>
+      <MaxHitPoints>3000</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <WorkToBuild>300</WorkToBuild>
+    </statBases>
+    <costList>
+      <Steel>100</Steel>
+    </costList>
+    <placeWorkers>
+      <li>PlaceWorker_TurretTop</li>
+      <li>PlaceWorker_ShowTurretRadius</li>
+    </placeWorkers>
+    <building>
+      <combatPower>40</combatPower>
+      <ai_combatDangerous>true</ai_combatDangerous>
+      <turretGunDef>OP_Gun_ShieldTurret</turretGunDef>
+      <turretBurstWarmupTime>0~0</turretBurstWarmupTime>
+      <turretBurstCooldownTime>0</turretBurstCooldownTime>
+      <turretInitialCooldownTime>0</turretInitialCooldownTime>
+      <turretTopDrawSize>1.5</turretTopDrawSize>
+    </building>
+
+    <!-- Placement preview ring: vanilla Designator_Place draws specialDisplayRadius.
+         ShieldTurretTuning overwrites it with the real dome radius from the comp below. -->
+    <specialDisplayRadius>12</specialDisplayRadius>
+
+    <comps>
+      <li Class="OverpoweredToys.CompProperties_SelectiveShield">
+        <!-- dome radius (cells) -->
+        <radius>12</radius>
+        <!-- detector: hostiles within scanRadius wake the dome; checked every scanIntervalTicks -->
+        <scanRadius>45</scanRadius>
+        <scanIntervalTicks>15</scanIntervalTicks>
+        <!-- vanilla "activated" mode: dome stays up this many ticks after the last positive scan -->
+        <activated>true</activated>
+        <activeDuration>120</activeDuration>
+        <!-- vanilla selectivity: hostile launchers only; shots starting inside the dome pass -->
+        <interceptGroundProjectiles>true</interceptGroundProjectiles>
+        <interceptAirProjectiles>true</interceptAirProjectiles>
+        <interceptNonHostileProjectiles>false</interceptNonHostileProjectiles>
+        <interceptOutgoingProjectiles>false</interceptOutgoingProjectiles>
+        <!-- must be positive, see CompSelectiveShield; effectively unbreakable -->
+        <hitPoints>1000000000</hitPoints>
+        <startWithMaxHitPoints>true</startWithMaxHitPoints>
+        <chargeDurationTicks>0</chargeDurationTicks>
+        <!-- player-owned domes are drawn only when selected unless this is set -->
+        <drawWithNoSelection>true</drawWithNoSelection>
+        <color>(0.35, 0.75, 1, 1)</color>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>

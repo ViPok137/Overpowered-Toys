@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OP_ShieldStatusActive>Shield: active</OP_ShieldStatusActive>
+  <OP_ShieldStatusStandby>Shield: standby (no hostiles nearby)</OP_ShieldStatusStandby>
+</LanguageData>

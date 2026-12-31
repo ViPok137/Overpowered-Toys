@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Overpowered Toys, RimWorld 1.7 build (.NET 10, Harmony 3).
+    The frozen 1.6 sources live in ../1.6/Source and are NOT part of this project.
+
+    Override the game location without editing this file:
+      dotnet build -p:RimWorldDir="D:\Games\Steam\steamapps\common\RimWorld"
+    or set RimWorldManagedDir directly if the 1.7 layout differs.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>OverpoweredToys</AssemblyName>
+    <RootNamespace>OverpoweredToys</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>portable</DebugType>
+
+    <OutputPath>..\1.7\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+
+    <!-- Game folder: explicit -p:RimWorldDir=..., else auto-detected (Steam workshop layout, default Steam path), else a placeholder. -->
+    <RimWorldDir Condition="'$(RimWorldDir)' == '' And Exists('$(MSBuildThisFileDirectory)..\..\..\..\..\common\RimWorld')">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\..\..\..\common\RimWorld'))</RimWorldDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == '' And Exists('D:\Games\Steam\steamapps\common\RimWorld')">D:\Games\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+
+    <!-- Folder that contains Assembly-CSharp.dll (first match wins). Override with -p:RimWorldManagedDir=... -->
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == '' And Exists('$(RimWorldDir)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll')">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == '' And Exists('$(RimWorldDir)\Managed\Assembly-CSharp.dll')">$(RimWorldDir)\Managed</RimWorldManagedDir>
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == '' And Exists('$(RimWorldDir)\Assembly-CSharp.dll')">$(RimWorldDir)</RimWorldManagedDir>
+    <RimWorldManagedDir Condition="'$(RimWorldManagedDir)' == ''">$(RimWorldDir)\RimWorldWin64_Data\Managed</RimWorldManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile-time reference only (not shipped): the Harmony mod provides the runtime copy. 3.0.0-rc.11 matches the Harmony library seen in the 1.7 game log; nuget.org also has newer 3.0.0-rc.N. -->
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.11" ExcludeAssets="runtime" />
+
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldManagedDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldManagedDir)\Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="CheckGamePaths" BeforeTargets="ResolveAssemblyReferences;CoreCompile">
+    <Error Condition="!Exists('$(RimWorldManagedDir)\Assembly-CSharp.dll')"
+           Text="Assembly-CSharp.dll not found in '$(RimWorldManagedDir)'. Find it with: dir /s /b &lt;game folder&gt;\Assembly-CSharp.dll  then build with -p:RimWorldManagedDir=&quot;&lt;that folder&gt;&quot;" />
+  </Target>
+
+</Project>

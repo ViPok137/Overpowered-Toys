@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  1.6 is frozen: everything that shipped for 1.6 lives untouched in /1.6 (including its own 0Harmony.dll).
+  1.7 is the actively developed version: /1.7 (Defs, Patches, Languages, Textures, Assemblies built from /Source).
+  About/ stays at the mod root and is shared.
+-->
+<loadFolders>
+  <v1.6>
+    <li>1.6</li>
+  </v1.6>
+  <v1.7>
+    <li>1.7</li>
+  </v1.7>
+</loadFolders>

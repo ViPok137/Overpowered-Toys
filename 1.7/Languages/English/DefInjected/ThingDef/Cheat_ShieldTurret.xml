@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OP_Bullet_ShieldTurret.label>aegis bolt</OP_Bullet_ShieldTurret.label>
+  <OP_Gun_ShieldTurret.label>aegis turret gun</OP_Gun_ShieldTurret.label>
+  <OP_Gun_ShieldTurret.description>Weapon of the aegis turret.</OP_Gun_ShieldTurret.description>
+  <OP_ShieldTurret.label>aegis turret</OP_ShieldTurret.label>
+  <OP_ShieldTurret.description>A mini-turret with vanilla accuracy that fires a shot every 3 ticks and raises a selective energy dome whenever hostiles are nearby. The dome absorbs projectiles from hostile shooters only: allied and neutral fire, and the turret's own shots, pass straight through. Needs no power.</OP_ShieldTurret.description>
+</LanguageData>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <CheatBed_Single.label>作弊器床</CheatBed_Single.label>
+  <CheatBed_Single.description>经过强化改造的睡眠平台，专为极限生物恢复而设计。提供极高舒适度、几乎瞬间恢复休息值、加快免疫增长并提升手术成功率。用于彻底消除殖民者的停工时间。不以平衡为目标。</CheatBed_Single.description>
+
+  <CheatBed_Double.label>双人作弊器床</CheatBed_Double.label>
+  <CheatBed_Double.description>双人版超高效率恢复平台。为两名使用者提供极高舒适度、快速恢复休息值、增强免疫增长以及更高的手术成功率。适合拒绝低效率生活的殖民者。</CheatBed_Double.description>
+
+</LanguageData>

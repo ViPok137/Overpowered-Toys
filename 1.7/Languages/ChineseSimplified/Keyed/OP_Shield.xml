@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OP_ShieldStatusActive>护盾：已启动</OP_ShieldStatusActive>
+  <OP_ShieldStatusStandby>护盾：待机（附近没有敌人）</OP_ShieldStatusStandby>
+</LanguageData>

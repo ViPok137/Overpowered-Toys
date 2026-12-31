@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>Overpowered Toys</name>
+    <packageId>ViPok.OverpoweredToys</packageId>
+	<url>steam://url/CommunityFilePage/3578460018</url>
+    <supportedVersions>
+        <li>1.6</li>
+        <li>1.7</li>
+    </supportedVersions>
+    <!-- 1.6 keeps its bundled Harmony; 1.7 requires the Harmony 3 mod. packageId to be confirmed for the 1.7 Harmony release. -->
+    <modDependenciesByVersion>
+        <v1.7>
+            <li>
+                <packageId>brrainz.harmony</packageId>
+                <displayName>Harmony</displayName>
+                <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+                <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+            </li>
+        </v1.7>
+    </modDependenciesByVersion>
+    <loadAfterByVersion>
+        <v1.7>
+            <li>brrainz.harmony</li>
+        </v1.7>
+    </loadAfterByVersion>
+    <modVersion>3.0.0</modVersion>
+    <authors>
+        <li>Vi Pok</li>
+    </authors>
+    <description>
+Formerly known as Cheat Beds.
+
+This mod adds intentionally overpowered furniture and infrastructure for sandbox gameplay, testing scenarios and pure colony domination.
+
+Included:
+
+- Cheat Beds (single &amp; double)
+  Ultra-advanced recovery platforms with extreme comfort, near-instant rest, massive immunity gain and drastically improved surgery success.
+  Designed to eliminate downtime completely.
+
+- Cheat Animal Bed (spot, sleeping box &amp; animal lounger)
+  A biological stabilization unit for animals.
+  Grants extreme rest efficiency and accelerated recovery for pets and livestock.
+
+- Cheat End Table
+  Emits an absurd level of beauty.
+  Instantly upgrades any bedroom into a royal suite.
+
+- Cheat Shelf (1024 stacks)
+  Compact storage solution holding 1024 stacks in a single tile.
+  Perfect for compact megabases and warehouse-free colonies.
+
+- OP Broken Reality Floor
+  A physics-defying surface that multiplies pawn movement speed by ×10 while standing on it.
+  Extremely clean, beautiful and completely unbalanced.
+
+- Aegis Turret (RimWorld 1.7 only)
+  A mini-turret with vanilla accuracy that fires every 3 ticks and raises an energy dome while hostiles are near.
+  The dome blocks projectiles from hostile shooters only; allied, neutral and its own shots pass through.
+
+Balance is not intended.
+Compatibility with saves is preserved.
+Built for fun, testing and overpowered experiments.
+    </description>
+</ModMetaData>

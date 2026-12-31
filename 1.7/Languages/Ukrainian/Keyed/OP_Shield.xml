@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OP_ShieldStatusActive>Щит: активний</OP_ShieldStatusActive>
+  <OP_ShieldStatusStandby>Щит: очікування (поблизу немає ворогів)</OP_ShieldStatusStandby>
+</LanguageData>

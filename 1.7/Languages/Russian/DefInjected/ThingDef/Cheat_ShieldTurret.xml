@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OP_Bullet_ShieldTurret.label>болт «Эгиды»</OP_Bullet_ShieldTurret.label>
+  <OP_Gun_ShieldTurret.label>орудие турели «Эгида»</OP_Gun_ShieldTurret.label>
+  <OP_Gun_ShieldTurret.description>Оружие турели «Эгида».</OP_Gun_ShieldTurret.description>
+  <OP_ShieldTurret.label>турель «Эгида»</OP_ShieldTurret.label>
+  <OP_ShieldTurret.description>Мини-турель с ванильной точностью, стреляющая раз в 3 тика и поднимающая избирательный энергетический купол, пока рядом есть враги. Купол поглощает снаряды только враждебных стрелков: союзные и нейтральные выстрелы, а также собственные выстрелы турели проходят насквозь. Энергии не требует.</OP_ShieldTurret.description>
+</LanguageData>

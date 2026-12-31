@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <OP_Bullet_ShieldTurret.label>神盾光弹</OP_Bullet_ShieldTurret.label>
+  <OP_Gun_ShieldTurret.label>神盾炮塔武器</OP_Gun_ShieldTurret.label>
+  <OP_Gun_ShieldTurret.description>神盾炮塔的武器。</OP_Gun_ShieldTurret.description>
+  <OP_ShieldTurret.label>神盾炮塔</OP_ShieldTurret.label>
+  <OP_ShieldTurret.description>一座拥有原版精度的迷你炮塔，每 3 tick 射击一次，并会在附近出现敌人时展开一个选择性能量护罩。护罩只会吸收敌对射手的弹射物：友方与中立方的射击，以及炮塔自身的射击，都会直接穿过。无需电力。</OP_ShieldTurret.description>
+</LanguageData>
